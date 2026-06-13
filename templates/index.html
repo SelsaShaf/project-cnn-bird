@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BirdNet Classifier - Klasifikasi Jenis Burung</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- CSS Custom -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- NAVBAR -->
+    <!-- ============================================================ -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fa-solid fa-feather-pointed me-2"></i>BirdNet Classifier
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cara-pakai">Cara Pakai</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#upload">Klasifikasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dataset">Dataset</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- HERO SECTION -->
+    <!-- ============================================================ -->
+    <section class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <span class="hero-badge mb-3 d-inline-block">
+                        <i class=></i>Powered by CNN MobileNetV2
+                    </span>
+                    <h1 class="hero-title fw-bold mt-2">
+                        Identifikasi Jenis Burung dengan Kecerdasan Buatan
+                    </h1>
+                    <p class="hero-subtitle mt-3">
+                        BirdNet Classifier menggunakan model deep learning CNN berbasis
+                        MobileNetV2 untuk mengidentifikasi 20 spesies burung secara
+                        otomatis hanya dari gambar yang kamu unggah.
+                    </p>
+                    <div class="hero-stats mt-4 d-flex gap-4">
+                        <div class="stat-item text-center">
+                            <span class="stat-number">20</span>
+                            <span class="stat-label d-block">Spesies</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item text-center">
+                            <span class="stat-number">3143</span>
+                            <span class="stat-label d-block">Data Training</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item text-center">
+                            <span class="stat-number">90%+</span>
+                            <span class="stat-label d-block">Akurasi</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex gap-3 flex-wrap">
+                        <a href="#upload" class="btn btn-hero">
+                            <i class="fa-solid fa-upload me-2"></i>Mulai Klasifikasi
+                        </a>
+                        <a href="#tentang" class="btn btn-hero-outline">
+                            Pelajari Lebih Lanjut
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center mt-5 mt-lg-0">
+                    <div class="hero-icon-wrapper">
+                        <i class="fa-solid fa-dove hero-big-icon"></i>
+                        <div class="hero-ring ring-1"></div>
+                        <div class="hero-ring ring-2"></div>
+                        <div class="hero-ring ring-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION TENTANG APLIKASI -->
+    <!-- ============================================================ -->
+    <section id="tentang" class="py-5 section-dark">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-badge">Tentang Aplikasi</span>
+                <h2 class="section-title fw-bold mt-2">Apa itu BirdNet Classifier?</h2>
+                <p class="section-subtitle">
+                    Aplikasi klasifikasi burung berbasis kecerdasan buatan yang
+                    dibangun untuk keperluan akademik dan edukasi
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="info-card p-4 h-100">
+                        <div class="info-icon mb-3">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h5 class="fw-semibold mb-2">Deep Learning CNN</h5>
+                        <p class="text-muted small mb-0">
+                            Menggunakan Convolutional Neural Network yang dirancang
+                            khusus untuk mengenali pola visual dalam gambar seperti
+                            warna bulu, bentuk paruh, dan ciri fisik burung lainnya.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="info-card p-4 h-100">
+                        <div class="info-icon mb-3">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h5 class="fw-semibold mb-2">Transfer Learning</h5>
+                        <p class="text-muted small mb-0">
+                            Model menggunakan MobileNetV2 yang sudah dilatih dengan
+                            jutaan gambar dari dataset ImageNet sehingga kemampuan
+                            mengenali fitur visual sudah sangat baik sebelum dilatih
+                            dengan data burung.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="info-card p-4 h-100">
+                        <div class="info-icon mb-3">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h5 class="fw-semibold mb-2">Berbasis Web Flask</h5>
+                        <p class="text-muted small mb-0">
+                            Dibangun menggunakan framework Flask sehingga bisa diakses
+                            melalui browser tanpa perlu instalasi apapun. Cukup buka
+                            web, upload gambar, dan hasil prediksi langsung muncul.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION TENTANG MODEL CNN -->
+    <!-- ============================================================ -->
+    <section class="py-5 section-darker">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-badge">Teknologi</span>
+                <h2 class="section-title fw-bold mt-2">Tentang Model CNN</h2>
+                <p class="section-subtitle">
+                    Penjelasan singkat teknologi di balik aplikasi ini
+                </p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="model-info p-4">
+                        <h5 class="fw-semibold mb-4">Arsitektur Model</h5>
+
+                        <div class="model-layer mb-3">
+                            <div class="layer-dot bg-accent"></div>
+                            <div>
+                                <span class="fw-medium">MobileNetV2 Base</span>
+                                <p class="text-muted small mb-0">
+                                    Backbone pretrained ImageNet dengan 155 layer,
+                                    semua layer dibekukan agar tidak dilatih ulang
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="model-layer mb-3">
+                            <div class="layer-dot bg-accent"></div>
+                            <div>
+                                <span class="fw-medium">GlobalAveragePooling2D</span>
+                                <p class="text-muted small mb-0">
+                                    Meratakan output dari MobileNetV2 menjadi
+                                    vektor satu dimensi
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="model-layer mb-3">
+                            <div class="layer-dot bg-accent"></div>
+                            <div>
+                                <span class="fw-medium">Dense 256 + ReLU</span>
+                                <p class="text-muted small mb-0">
+                                    Layer fully connected untuk mempelajari
+                                    kombinasi fitur burung
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="model-layer mb-3">
+                            <div class="layer-dot bg-accent"></div>
+                            <div>
+                                <span class="fw-medium">Dropout 0.5</span>
+                                <p class="text-muted small mb-0">
+                                    Mencegah overfitting dengan menonaktifkan
+                                    50 persen neuron secara acak saat training
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="model-layer">
+                            <div class="layer-dot bg-accent"></div>
+                            <div>
+                                <span class="fw-medium">Dense 20 + Softmax</span>
+                                <p class="text-muted small mb-0">
+                                    Layer output yang menghasilkan probabilitas
+                                    untuk 20 spesies burung
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="spec-card p-3 text-center">
+                                <span class="spec-value">224x224</span>
+                                <span class="spec-label d-block">Input Size</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-card p-3 text-center">
+                                <span class="spec-value">20</span>
+                                <span class="spec-label d-block">Output Kelas</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-card p-3 text-center">
+                                <span class="spec-value">Adam</span>
+                                <span class="spec-label d-block">Optimizer</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-card p-3 text-center">
+                                <span class="spec-value">20</span>
+                                <span class="spec-label d-block">Max Epochs</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-card p-3 text-center">
+                                <span class="spec-value">0.5</span>
+                                <span class="spec-label d-block">Dropout Rate</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-card p-3 text-center">
+                                <span class="spec-value">90%+</span>
+                                <span class="spec-label d-block">Target Akurasi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION TENTANG DATASET -->
+    <!-- ============================================================ -->
+    <section class="py-5 section-dark">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-badge">Dataset</span>
+                <h2 class="section-title fw-bold mt-2">Tentang Dataset</h2>
+                <p class="section-subtitle">
+                    Data yang digunakan untuk melatih model klasifikasi burung ini
+                </p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-lg-3 col-6">
+                    <div class="dataset-stat-card p-4 text-center">
+                        <span class="dataset-stat-number">20</span>
+                        <span class="dataset-stat-label d-block">Spesies Burung</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="dataset-stat-card p-4 text-center">
+                        <span class="dataset-stat-number">3143</span>
+                        <span class="dataset-stat-label d-block">Gambar Training</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="dataset-stat-card p-4 text-center">
+                        <span class="dataset-stat-number">100</span>
+                        <span class="dataset-stat-label d-block">Gambar Validasi</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="dataset-stat-card p-4 text-center">
+                        <span class="dataset-stat-number">224px</span>
+                        <span class="dataset-stat-label d-block">Ukuran Gambar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="dataset-info-card p-4">
+                        <h5 class="fw-semibold mb-3">Sumber Dataset</h5>
+                        <p class="text-muted small mb-3">
+                            Dataset berasal dari Kaggle dengan nama
+                            BIRDS 20 Species Image Classification yang dikurasi
+                            secara khusus untuk keperluan klasifikasi gambar burung
+                            menggunakan deep learning.
+                        </p>
+                        <p class="text-muted small mb-3">
+                            Setiap spesies memiliki antara 133 hingga 188 gambar
+                            untuk data training. Semua gambar sudah dalam format
+                            JPG dengan ukuran 224x224 piksel dan tiga channel
+                            warna RGB.
+                        </p>
+                        <p class="text-muted small mb-0">
+                            Dataset dibagi menjadi tiga bagian yaitu data training
+                            untuk melatih model, data validasi untuk memantau
+                            performa selama training, dan data test untuk evaluasi
+                            akhir model.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="dataset-info-card p-4">
+                        <h5 class="fw-semibold mb-3">Augmentasi Data</h5>
+                        <p class="text-muted small mb-3">
+                            Untuk meningkatkan variasi data training dan mencegah
+                            overfitting, dilakukan augmentasi data secara otomatis
+                            selama proses training berlangsung.
+                        </p>
+                        <ul class="fw-medium">
+                            <li>
+                                Rotasi gambar hingga 20 derajat
+                            </li>
+                            <li>
+                                Pergeseran horizontal dan vertikal
+                            </li>
+                            <li>
+                                Zoom acak hingga 20 persen
+                            </li>
+                            <li>
+                                Flip horizontal acak
+                            </li>
+                            <li>
+                                Transformasi shear
+                            </li>
+                            <li>
+                                Normalisasi pixel ke rentang 0 hingga 1
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION CARA PAKAI -->
+    <!-- ============================================================ -->
+    <section id="cara-pakai" class="py-5 section-darker">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-badge">Panduan</span>
+                <h2 class="section-title fw-bold mt-2">Cara Menggunakan</h2>
+                <p class="section-subtitle">
+                    Tiga langkah mudah untuk mengidentifikasi jenis burung
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4">
+                    <div class="step-card p-4 text-center h-100">
+                        <div class="step-number">01</div>
+                        <div class="step-icon mb-3">            
+                        </div>
+                        <h5 class="fw-semibold mb-2">Pilih Gambar</h5>
+                        <p class="text-muted small mb-0">
+                            Siapkan gambar burung yang ingin diidentifikasi
+                            dalam format JPG atau PNG. Pastikan gambar cukup
+                            jelas dan burung terlihat dengan baik.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="step-card p-4 text-center h-100 step-card-active">
+                        <div class="step-number">02</div>
+                        <div class="step-icon mb-3">
+                        </div>
+                        <h5 class="fw-semibold mb-2">Unggah dan Klasifikasikan</h5>
+                        <p class="text-muted small mb-0">
+                            Klik tombol pilih file atau seret gambar ke area
+                            upload. Setelah gambar muncul sebagai preview,
+                            klik tombol Klasifikasikan.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="step-card p-4 text-center h-100">
+                        <div class="step-number">03</div>
+                        <div class="step-icon mb-3">
+                        </div>
+                        <h5 class="fw-semibold mb-2">Lihat Hasil</h5>
+                        <p class="text-muted small mb-0">
+                            Model akan memproses gambar dan menampilkan
+                            hasil identifikasi lengkap termasuk nama spesies,
+                            tingkat keyakinan, habitat, dan informasi lainnya.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-card mt-5 p-4">
+                <h6 class="fw-semibold mb-3">
+                    Tips untuk Hasil Terbaik
+                </h6>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">
+                            Gunakan gambar dengan pencahayaan yang cukup
+                        </p>
+                        <p class="text-muted small mb-1">
+                            Pastikan burung menjadi objek utama dalam gambar
+                        </p>
+                        <p class="text-muted small mb-0">
+                            Hindari gambar yang terlalu blur atau buram
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">
+                            Format gambar yang didukung JPG dan PNG
+                        </p>
+                        <p class="text-muted small mb-1">
+                            Ukuran file maksimal 10 MB
+                        </p>
+                        <p class="text-muted small mb-0">
+                            Model hanya dapat mengenali 20 spesies di bawah
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION UPLOAD -->
+    <!-- ============================================================ -->
+    <section id="upload" class="py-5 section-dark">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-badge">Klasifikasi</span>
+                <h2 class="section-title fw-bold mt-2">Unggah Gambar Burung</h2>
+                <p class="section-subtitle">
+                    Pilih gambar burung dalam format JPG atau PNG
+                    untuk diidentifikasi oleh model CNN
+                </p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="upload-card p-4">
+                        <form action="/predict" method="POST" enctype="multipart/form-data" id="uploadForm">
+
+                            <div class="upload-area text-center mb-4" id="uploadArea">
+                                <i class="fa-solid fa-cloud-arrow-up upload-icon mb-3"></i>
+                                <p class="upload-text mb-1">Klik atau seret gambar ke sini</p>
+                                <p class="upload-hint text-muted">Format yang didukung: JPG, JPEG, PNG</p>
+                                <input
+                                    type="file"
+                                    name="file"
+                                    id="fileInput"
+                                    accept=".jpg,.jpeg,.png"
+                                    class="file-input"
+                                    required
+                                >
+                            </div>
+
+                            <div id="previewContainer" class="text-center mb-4 d-none">
+                                <img id="previewImage" src="#" alt="Preview" class="preview-img">
+                                <p id="previewName" class="mt-2 text-muted small"></p>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-classify" id="submitBtn">
+                                    <span id="btnText">
+                                        <i class="fa-solid fa-magnifying-glass me-2"></i>Klasifikasikan
+                                    </span>
+                                    <span id="btnSpinner" class="d-none">
+                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                        Memproses Gambar...
+                                    </span>
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION TABEL DATASET -->
+    <!-- ============================================================ -->
+    <section id="dataset" class="py-5 section-darker">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-badge">Daftar Spesies</span>
+                <h2 class="section-title fw-bold mt-2">20 Spesies Burung</h2>
+                <p class="section-subtitle">
+                    Berikut adalah seluruh spesies burung yang dapat
+                    diidentifikasi oleh model BirdNet Classifier
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover dataset-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Burung</th>
+                            <th>Nama Ilmiah</th>
+                            <th>Jumlah Gambar Training</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in table_data %}
+                        <tr>
+                            <td>{{ item.no }}</td>
+                            <td class="fw-medium">{{ item.nama_id }}</td>
+                            <td class="fst-italic text-muted">{{ item.nama_latin }}</td>
+                            <td>
+                                <span class="badge-count">{{ item.jumlah }} gambar</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================================ -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fa-solid fa-feather-pointed me-2 text-accent"></i>
+                        BirdNet Classifier
+                    </h5>
+                    <p class="text-muted small">
+                        Aplikasi klasifikasi jenis burung berbasis
+                        Convolutional Neural Network dengan Transfer
+                        Learning MobileNetV2.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-semibold mb-3">Navigasi</h6>
+                    <ul class="footer-nav">
+                        <li><a href="#tentang">Tentang Aplikasi</a></li>
+                        <li><a href="#cara-pakai">Cara Menggunakan</a></li>
+                        <li><a href="#upload">Klasifikasi Burung</a></li>
+                        <li><a href="#dataset">Daftar Spesies</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-semibold mb-3">Informasi Tugas</h6>
+                    <p class="text-muted small mb-1">Mata Kuliah: Kecerdasan Buatan</p>
+                    <p class="text-muted small mb-1">Program Studi: Teknik Informatika</p>
+                    <p class="text-muted small mb-1">Universitas Bale Bandung</p>
+                    <p class="text-muted small mb-0">Tugas 10 - Penerapan CNN Flask</p>
+                </div>
+            </div>
+            <hr class="footer-divider mt-4 mb-3">
+            <div class="text-center">
+                <p class="text-muted small mb-0">
+                    BirdNet Classifier - Selsa - 301240041 - Teknik Informatika - Universitas Bale Bandung
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Custom -->
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,1041 @@
+/* ============================================================
+   style.css
+   CSS Custom untuk BirdNet Classifier
+   Tema dark mode nyaman di mata
+   ============================================================ */
+
+/* ============================================================
+   IMPORT FONT
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   VARIABEL WARNA DAN FONT GLOBAL
+   ============================================================ */
+
+:root {
+    --color-bg-main      : #1a2332;   /* background utama gelap kebiruan */
+    --color-bg-dark      : #151d2b;   /* background lebih gelap */
+    --color-bg-card      : #1e2d40;   /* background card */
+    --color-bg-card-alt  : #243447;   /* background card alternatif */
+    --color-accent       : #2a9d8f;   /* teal utama */
+    --color-accent-hover : #21867a;   /* teal hover */
+    --color-accent-light : rgba(42, 157, 143, 0.12); /* teal transparan */
+    --color-text         : #e2e8f0;   /* teks utama putih keabuan */
+    --color-text-muted   : #c0cfe0;   /* teks sekunder abu */
+    --color-border       : rgba(255, 255, 255, 0.07); /* border tipis */
+    --color-border-accent: rgba(42, 157, 143, 0.3);   /* border teal */
+    --font-main          : 'Poppins', sans-serif;
+    --shadow-card        : 0 4px 24px rgba(0, 0, 0, 0.25);
+    --shadow-hover       : 0 8px 32px rgba(0, 0, 0, 0.4);
+    --radius-card        : 16px;
+    --radius-btn         : 50px;
+    --transition         : all 0.3s ease;
+}
+
+/* ============================================================
+   RESET DAN BASE
+   ============================================================ */
+
+* {
+    margin     : 0;
+    padding    : 0;
+    box-sizing : border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family      : var(--font-main);
+    color            : var(--color-text);
+    background-color : var(--color-bg-main);
+    line-height      : 1.7;
+}
+
+/* Scrollbar custom agar sesuai tema dark */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background     : var(--color-accent);
+    border-radius  : 10px;
+}
+
+/* ============================================================
+   BACKGROUND SECTION
+   ============================================================ */
+
+.section-dark {
+    background-color: var(--color-bg-main);
+}
+
+.section-darker {
+    background-color: var(--color-bg-dark);
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+
+.navbar {
+    background-color : var(--color-bg-dark);
+    padding          : 14px 0;
+    border-bottom    : 1px solid var(--color-border);
+    transition       : var(--transition);
+}
+
+.navbar-brand {
+    font-size      : 1.2rem;
+    font-weight    : 700;
+    color          : var(--color-text) !important;
+    letter-spacing : 0.3px;
+}
+
+.navbar-brand i {
+    color: var(--color-accent);
+}
+
+.nav-link {
+    color        : var(--color-text-muted) !important;
+    font-weight  : 500;
+    font-size    : 0.9rem;
+    padding      : 8px 14px !important;
+    border-radius: 8px;
+    transition   : var(--transition);
+}
+
+.nav-link:hover {
+    color            : var(--color-text) !important;
+    background-color : var(--color-accent-light);
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+
+.hero-section {
+    background  : linear-gradient(135deg, #0d1821 0%, #1a2332 50%, #162736 100%);
+    min-height  : 100vh;
+    padding-top : 80px;
+    position    : relative;
+    overflow    : hidden;
+}
+
+/* Dekoratif lingkaran di belakang hero */
+.hero-section::before {
+    content       : '';
+    position      : absolute;
+    top           : -150px;
+    right         : -150px;
+    width         : 500px;
+    height        : 500px;
+    border-radius : 50%;
+    background    : radial-gradient(circle, rgba(42, 157, 143, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-section::after {
+    content       : '';
+    position      : absolute;
+    bottom        : -100px;
+    left          : -100px;
+    width         : 400px;
+    height        : 400px;
+    border-radius : 50%;
+    background    : radial-gradient(circle, rgba(42, 157, 143, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Badge kecil di atas judul hero */
+.hero-badge {
+    background-color : var(--color-accent-light);
+    color            : var(--color-accent);
+    padding          : 6px 16px;
+    border-radius    : 20px;
+    font-size        : 0.82rem;
+    font-weight      : 600;
+    border           : 1px solid var(--color-border-accent);
+}
+
+.hero-title {
+    font-size      : 2.8rem;
+    line-height    : 1.2;
+    letter-spacing : -0.5px;
+    color          : var(--color-text);
+}
+
+.hero-subtitle {
+    font-size   : 1rem;
+    color       : var(--color-text-muted);
+    max-width   : 520px;
+    font-weight : 300;
+}
+
+/* Statistik angka di hero */
+.hero-stats {
+    border-top    : 1px solid var(--color-border);
+    padding-top   : 20px;
+}
+
+.stat-number {
+    font-size   : 1.8rem;
+    font-weight : 700;
+    color       : var(--color-accent);
+}
+
+.stat-label {
+    font-size : 0.78rem;
+    color     : var(--color-text-muted);
+}
+
+.stat-divider {
+    width            : 1px;
+    background-color : var(--color-border);
+    align-self       : stretch;
+}
+
+/* Ikon burung besar di hero kanan */
+.hero-icon-wrapper {
+    position : relative;
+    display  : inline-block;
+}
+
+.hero-big-icon {
+    font-size : 8rem;
+    color     : var(--color-accent);
+    opacity   : 0.15;
+    position  : relative;
+    z-index   : 2;
+}
+
+/* Efek ring berputar di sekitar ikon burung */
+.hero-ring {
+    position      : absolute;
+    border-radius : 50%;
+    border        : 1px solid var(--color-border-accent);
+    top           : 50%;
+    left          : 50%;
+    transform     : translate(-50%, -50%);
+    animation     : ringPulse 3s ease-in-out infinite;
+}
+
+.ring-1 {
+    width  : 160px;
+    height : 160px;
+    animation-delay: 0s;
+}
+
+.ring-2 {
+    width  : 220px;
+    height : 220px;
+    animation-delay: 0.5s;
+    opacity: 0.6;
+}
+
+.ring-3 {
+    width  : 280px;
+    height : 280px;
+    animation-delay: 1s;
+    opacity: 0.3;
+}
+
+@keyframes ringPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+    50%       { transform: translate(-50%, -50%) scale(1.05); opacity: 0.8; }
+}
+
+/* ============================================================
+   TOMBOL
+   ============================================================ */
+
+.btn-hero {
+    background-color : var(--color-accent);
+    color            : #ffffff;
+    border           : none;
+    padding          : 12px 32px;
+    border-radius    : var(--radius-btn);
+    font-weight      : 600;
+    font-size        : 0.95rem;
+    transition       : var(--transition);
+    text-decoration  : none;
+    display          : inline-block;
+}
+
+.btn-hero:hover {
+    background-color : var(--color-accent-hover);
+    color            : #ffffff;
+    transform        : translateY(-2px);
+    box-shadow       : 0 8px 24px rgba(42, 157, 143, 0.35);
+}
+
+.btn-hero-outline {
+    background-color : transparent;
+    color            : var(--color-text-muted);
+    border           : 1px solid var(--color-border);
+    padding          : 12px 32px;
+    border-radius    : var(--radius-btn);
+    font-weight      : 500;
+    font-size        : 0.95rem;
+    transition       : var(--transition);
+    text-decoration  : none;
+    display          : inline-block;
+}
+
+.btn-hero-outline:hover {
+    color            : var(--color-text);
+    border-color     : var(--color-accent);
+    background-color : var(--color-accent-light);
+}
+
+.btn-classify {
+    background-color : var(--color-accent);
+    color            : #ffffff;
+    border           : none;
+    padding          : 14px 40px;
+    border-radius    : var(--radius-btn);
+    font-weight      : 600;
+    font-size        : 1rem;
+    transition       : var(--transition);
+    text-decoration  : none;
+    display          : inline-block;
+}
+
+.btn-classify:hover {
+    background-color : var(--color-accent-hover);
+    color            : #ffffff;
+    transform        : translateY(-2px);
+    box-shadow       : 0 8px 24px rgba(42, 157, 143, 0.35);
+}
+
+.btn-classify:disabled {
+    opacity   : 0.6;
+    cursor    : not-allowed;
+    transform : none;
+}
+
+/* ============================================================
+   SECTION BADGE DAN JUDUL
+   ============================================================ */
+
+.section-badge {
+    background-color : var(--color-accent-light);
+    color            : var(--color-accent);
+    padding          : 5px 14px;
+    border-radius    : 20px;
+    font-size        : 0.78rem;
+    font-weight      : 600;
+    border           : 1px solid var(--color-border-accent);
+    display          : inline-block;
+}
+
+.section-title {
+    font-size      : 1.9rem;
+    color          : var(--color-text);
+    letter-spacing : -0.3px;
+}
+
+.section-subtitle {
+    font-size  : 0.95rem;
+    color      : var(--color-text-muted);
+    max-width  : 500px;
+    margin     : 0 auto;
+}
+
+.text-accent {
+    color: var(--color-accent) !important;
+}
+
+/* ============================================================
+   CARD INFO (SECTION TENTANG)
+   ============================================================ */
+
+.info-card {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border);
+    transition    : var(--transition);
+}
+
+.info-card:hover {
+    border-color : var(--color-border-accent);
+    transform    : translateY(-4px);
+    box-shadow   : var(--shadow-hover);
+}
+
+.info-card p {
+    color: #a8b8cc !important;
+}
+
+.info-icon {
+    width            : 52px;
+    height           : 52px;
+    background-color : var(--color-accent-light);
+    border-radius    : 12px;
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    font-size        : 1.3rem;
+    color            : var(--color-accent);
+}
+
+/* ============================================================
+   MODEL INFO (SECTION CNN)
+   ============================================================ */
+
+.model-info {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border);
+}
+
+/* Baris layer arsitektur model */
+.model-layer {
+    display     : flex;
+    align-items : flex-start;
+    gap         : 14px;
+}
+
+.layer-dot {
+    width         : 10px;
+    height        : 10px;
+    border-radius : 50%;
+    margin-top    : 6px;
+    flex-shrink   : 0;
+}
+
+.bg-accent {
+    background-color: var(--color-accent);
+}
+
+/* Card spesifikasi model kanan */
+.spec-card {
+    background    : var(--color-bg-card);
+    border-radius : 12px;
+    border        : 1px solid var(--color-border);
+    transition    : var(--transition);
+}
+
+.spec-card:hover {
+    border-color: var(--color-border-accent);
+}
+
+.spec-value {
+    font-size   : 1.5rem;
+    font-weight : 700;
+    color       : var(--color-accent);
+    display     : block;
+}
+
+.spec-label {
+    font-size  : 0.75rem;
+    color      : var(--color-text-muted);
+    margin-top : 2px;
+}
+
+/* ============================================================
+   DATASET SECTION
+   ============================================================ */
+
+.dataset-stat-card {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border);
+    transition    : var(--transition);
+}
+
+.dataset-stat-card:hover {
+    border-color : var(--color-border-accent);
+    transform    : translateY(-3px);
+}
+
+.dataset-stat-number {
+    font-size   : 2.2rem;
+    font-weight : 700;
+    color       : var(--color-accent);
+    display     : block;
+}
+
+.dataset-stat-label {
+    font-size  : 0.82rem;
+    color      : var(--color-text-muted);
+    margin-top : 4px;
+}
+
+.dataset-info-card {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border);
+    height        : 100%;
+}
+
+/* List augmentasi data */
+.augment-list {
+    list-style : none;
+    padding    : 0;
+    margin     : 0;
+}
+
+.augment-list li {
+    font-size     : 0.88rem;
+    color         : var(--color-text-muted);
+    padding       : 5px 0;
+    border-bottom : 1px solid var(--color-border);
+}
+
+.augment-list li:last-child {
+    border-bottom: none;
+}
+
+.augment-list li i {
+    color: var(--color-accent);
+}
+
+/* ============================================================
+   CARA PAKAI SECTION
+   ============================================================ */
+
+.step-card {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border);
+    position      : relative;
+    transition    : var(--transition);
+}
+.step-card p,
+.tips-card p,
+.info-card p,
+.dataset-info-card p,
+.augment-list li {
+    color: #a8b8cc !important;
+}
+
+.step-card:hover {
+    border-color : var(--color-border-accent);
+    transform    : translateY(-4px);
+    box-shadow   : var(--shadow-hover);
+}
+
+/* Card langkah kedua diberi highlight */
+.step-card-active {
+    border-color     : var(--color-border-accent);
+    background-color : var(--color-bg-card-alt);
+}
+
+.step-number {
+    font-size      : 3rem;
+    font-weight    : 700;
+    color          : var(--color-accent-light);
+    line-height    : 1;
+    margin-bottom  : 12px;
+    border         : 2px solid var(--color-border-accent);
+    width          : 60px;
+    height         : 60px;
+    border-radius  : 50%;
+    display        : flex;
+    align-items    : center;
+    justify-content: center;
+    font-size      : 1.2rem;
+    color          : var(--color-accent);
+    margin         : 0 auto 16px;
+}
+
+.step-icon {
+    font-size : 2rem;
+    color     : var(--color-accent);
+}
+
+/* Card tips di bawah langkah */
+.tips-card {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border-accent);
+}
+
+/* ============================================================
+   UPLOAD CARD
+   ============================================================ */
+
+.upload-card {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border);
+    box-shadow    : var(--shadow-card);
+}
+
+.upload-area {
+    border        : 2px dashed var(--color-border);
+    border-radius : 12px;
+    padding       : 40px 20px;
+    cursor        : pointer;
+    transition    : var(--transition);
+    position      : relative;
+    background    : var(--color-bg-dark);
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    border-color     : var(--color-accent);
+    background-color : var(--color-accent-light);
+}
+
+.upload-icon {
+    font-size : 3rem;
+    color     : var(--color-accent);
+    display   : block;
+}
+
+.upload-text {
+    font-weight : 500;
+    color       : var(--color-text);
+    font-size   : 1rem;
+}
+
+.upload-hint {
+    font-size : 0.85rem;
+    color     : var(--color-text-muted);
+}
+
+.file-input {
+    position : absolute;
+    top      : 0;
+    left     : 0;
+    width    : 100%;
+    height   : 100%;
+    opacity  : 0;
+    cursor   : pointer;
+}
+
+.preview-img {
+    max-width     : 100%;
+    max-height    : 250px;
+    border-radius : 12px;
+    object-fit    : cover;
+    box-shadow    : var(--shadow-card);
+}
+
+/* ============================================================
+   TABEL DATASET
+   ============================================================ */
+
+.dataset-table {
+    border-radius : var(--radius-card);
+    overflow      : hidden;
+    box-shadow    : var(--shadow-card);
+}
+
+.dataset-table thead {
+    background-color : #0d1821;
+}
+
+.dataset-table thead th {
+    font-weight    : 600;
+    font-size      : 0.85rem;
+    padding        : 16px 20px;
+    border         : none;
+    color          : var(--color-text-muted);
+    text-transform : uppercase;
+    letter-spacing : 0.8px;
+}
+
+.dataset-table tbody tr {
+    background-color : var(--color-bg-card);
+    border-bottom    : 1px solid var(--color-border);
+    transition       : var(--transition);
+    color            : #d0dce8;
+}
+
+.dataset-table tbody tr {
+    background-color : var(--color-bg-card);
+    border-bottom    : 1px solid var(--color-border);
+    transition       : var(--transition);
+    color            : #d0dce8;
+}
+
+.dataset-table tbody tr:hover {
+    background-color : var(--color-bg-card-alt);
+    color            : #d0dce8;
+}
+
+.dataset-table tbody td {
+    padding        : 14px 20px;
+    vertical-align : middle;
+    border         : none;
+    font-size      : 0.88rem;
+    color          : var(--color-text);
+}
+
+.dataset-table {
+    background-color: var(--color-bg-card) !important;
+}
+
+.dataset-table td,
+.dataset-table th {
+    background-color: transparent !important;
+}
+
+.badge-count {
+    background-color : var(--color-accent-light);
+    color            : var(--color-accent);
+    padding          : 4px 12px;
+    border-radius    : 20px;
+    font-size        : 0.78rem;
+    font-weight      : 600;
+    border           : 1px solid var(--color-border-accent);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+    background-color : var(--color-bg-dark);
+    border-top       : 1px solid var(--color-border);
+}
+
+.footer-nav {
+    list-style : none;
+    padding    : 0;
+    margin     : 0;
+}
+
+.footer-nav li {
+    margin-bottom: 8px;
+}
+
+.footer-nav li a {
+    color           : var(--color-text-muted);
+    text-decoration : none;
+    font-size       : 0.88rem;
+    transition      : var(--transition);
+}
+
+.footer-nav li a:hover {
+    color: var(--color-accent);
+}
+
+.footer-divider {
+    border-color: var(--color-border);
+}
+
+/* ============================================================
+   RESULT PAGE
+   ============================================================ */
+
+.result-header {
+    background-color : var(--color-bg-dark);
+    border-bottom    : 1px solid var(--color-border);
+    padding-top      : 80px;
+}
+
+.result-card {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border);
+    box-shadow    : var(--shadow-card);
+}
+
+.result-img-wrapper {
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    min-height      : 260px;
+}
+
+.result-img {
+    max-width     : 100%;
+    max-height    : 280px;
+    border-radius : 12px;
+    object-fit    : cover;
+    box-shadow    : var(--shadow-card);
+}
+
+/* Nama burung besar di atas result */
+.result-name-block {
+    padding-bottom : 16px;
+    border-bottom  : 1px solid var(--color-border);
+}
+
+/* Item detail dalam grid */
+.detail-item {
+    background    : var(--color-bg-dark);
+    border-radius : 10px;
+    border        : 1px solid var(--color-border);
+    height        : 100%;
+}
+
+.detail-label {
+    font-size      : 0.75rem;
+    font-weight    : 600;
+    color          : var(--color-text-muted);
+    text-transform : uppercase;
+    letter-spacing : 0.8px;
+}
+
+.detail-value-big {
+    font-size   : 1.6rem;
+    font-weight : 700;
+}
+
+.detail-value {
+    color: var(--color-text);
+}
+
+/* Progress bar confidence */
+.confidence-bar {
+    background-color : var(--color-accent);
+    border-radius    : 10px;
+}
+
+/* Kotak deskripsi burung */
+.deskripsi-block {
+    background    : var(--color-bg-dark);
+    border-radius : 10px;
+    border-left   : 3px solid var(--color-accent);
+}
+
+/* ============================================================
+   BADGE
+   ============================================================ */
+
+.badge-confidence,
+.badge-conservation {
+    padding       : 6px 14px;
+    border-radius : 20px;
+    font-size     : 0.82rem;
+    font-weight   : 600;
+    display       : inline-block;
+}
+
+.badge-sm {
+    padding   : 3px 10px;
+    font-size : 0.75rem;
+}
+
+.badge-success {
+    background-color : rgba(34, 197, 94, 0.15);
+    color            : #4ade80;
+    border           : 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-warning {
+    background-color : rgba(234, 179, 8, 0.15);
+    color            : #facc15;
+    border           : 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.badge-danger {
+    background-color : rgba(239, 68, 68, 0.15);
+    color            : #f87171;
+    border           : 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ============================================================
+   GRAFIK TOP 5 PROBABILITAS
+   ============================================================ */
+
+.prob-card {
+    background    : var(--color-bg-card);
+    border-radius : var(--radius-card);
+    border        : 1px solid var(--color-border);
+}
+
+/* Item dalam grafik top 5 */
+.top5-item {
+    padding-bottom : 4px;
+}
+
+/* Badge nomor urutan */
+.rank-badge {
+    width            : 26px;
+    height           : 26px;
+    border-radius    : 50%;
+    background-color : var(--color-bg-dark);
+    color            : var(--color-text-muted);
+    font-size        : 0.75rem;
+    font-weight      : 700;
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    border           : 1px solid var(--color-border);
+    flex-shrink      : 0;
+}
+
+/* Badge nomor 1 diberi warna teal */
+.rank-first {
+    background-color : var(--color-accent-light);
+    color            : var(--color-accent);
+    border-color     : var(--color-border-accent);
+}
+
+.prob-percent {
+    font-size : 0.95rem;
+    color     : var(--color-text-muted);
+}
+
+/* Track bar chart horizontal */
+.bar-track {
+    width         : 100%;
+    height        : 10px;
+    background    : var(--color-bg-dark);
+    border-radius : 10px;
+    overflow      : hidden;
+}
+
+/* Fill bar chart, animasi dijalankan oleh JS */
+.bar-fill {
+    height           : 100%;
+    background-color : var(--color-bg-card-alt);
+    border-radius    : 10px;
+    width            : 0%;
+    transition       : width 0.9s ease;
+}
+
+/* Fill bar chart untuk posisi pertama berwarna teal */
+.bar-fill-top {
+    background-color : var(--color-accent);
+}
+
+/* ============================================================
+   PROBABILITAS SEMUA KELAS
+   ============================================================ */
+
+.prob-item {
+    padding-bottom : 4px;
+}
+
+.prob-label {
+    color     : var(--color-text-muted);
+    max-width : 70%;
+}
+
+.prob-value {
+    color: var(--color-text-muted);
+}
+
+.prob-bar {
+    background-color : var(--color-bg-card-alt);
+    border-radius    : 10px;
+    width            : 0%;
+    transition       : width 0.7s ease;
+}
+
+.prob-bar-top {
+    background-color : var(--color-accent);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-big-icon {
+        font-size : 5rem;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .hero-stats {
+        gap: 16px;
+    }
+
+    .stat-number {
+        font-size: 1.4rem;
+    }
+
+    .dataset-stat-number {
+        font-size: 1.8rem;
+    }
+
+    .result-img-wrapper {
+        min-height: 200px;
+    }
+
+    .dataset-table thead th,
+    .dataset-table tbody td {
+        padding   : 10px 12px;
+        font-size : 0.82rem;
+    }
+}
+
+
+.text-muted,
+p.text-muted,
+span.text-muted {
+    color: #c0cfe0 !important;
+}
+
+.model-info p,
+.model-layer p,
+.info-card p,
+.step-card p,
+.tips-card p,
+.dataset-info-card p,
+.deskripsi-block p,
+.detail-item p,
+.upload-hint,
+.prob-label {
+    color: #c0cfe0 !important;
+}
+
+.footer p,
+.footer .text-muted {
+    color: #9bafc4 !important;
+}
+
+.result-name-block p {
+    color: #c0cfe0 !important;
+}
+
+.dataset-table tbody td {
+    color: #d0dce8 !important;
+}
+
+.augment-list li {
+    color: #c0cfe0 !important;
+}
+
+.footer-nav li a {
+    color: #9bafc4 !important;
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .btn-hero,
+    .btn-classify {
+        padding   : 12px 24px;
+        font-size : 0.9rem;
+    }
+
+    .hero-stats {
+        flex-wrap: wrap;
+        gap      : 12px;
+    }
+}

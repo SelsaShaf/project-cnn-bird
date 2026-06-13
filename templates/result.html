@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Prediksi - BirdNet Classifier</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- CSS Custom -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- NAVBAR -->
+    <!-- ============================================================ -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fa-solid fa-feather-pointed me-2"></i>BirdNet Classifier
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#dataset">Dataset</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- HEADER HASIL -->
+    <!-- ============================================================ -->
+    <section class="result-header py-4">
+        <div class="container text-center pt-5">
+            <span class="section-badge">Hasil Klasifikasi</span>
+            <h2 class="section-title fw-bold mt-2">Identifikasi Selesai</h2>
+            <p class="section-subtitle">
+                Berikut adalah hasil analisis model CNN terhadap
+                gambar burung yang kamu unggah
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION HASIL UTAMA -->
+    <!-- ============================================================ -->
+    <section class="py-4 section-dark">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+
+                <!-- Kolom gambar -->
+                <div class="col-lg-4">
+                    <div class="result-card p-4 text-center h-100">
+                        <h6 class="fw-semibold mb-3 text-muted text-uppercase"
+                            style="letter-spacing: 1px; font-size: 0.75rem;">
+                            Gambar yang Diunggah
+                        </h6>
+                        <div class="result-img-wrapper mb-3">
+                            <img
+                                src="{{ image_url }}"
+                                alt="Gambar burung"
+                                class="result-img"
+                            >
+                        </div>
+                        <!-- Badge status keyakinan model -->
+                        <span class="badge badge-confidence badge-{{ confidence_badge }}">
+                            <i class="fa-solid fa-circle-check me-1"></i>
+                            {{ confidence_label }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kolom identifikasi utama -->
+                <div class="col-lg-8">
+                    <div class="result-card p-4 h-100">
+                        <h6 class="fw-semibold mb-4 text-muted text-uppercase"
+                            style="letter-spacing: 1px; font-size: 0.75rem;">
+                            Hasil Identifikasi
+                        </h6>
+
+                        <!-- Nama burung besar di atas -->
+                        <div class="result-name-block mb-4">
+                            <h3 class="fw-bold text-accent mb-1">{{ nama_id }}</h3>
+                            <p class="fst-italic text-muted mb-0">{{ nama_latin }}</p>
+                            <p class="text-muted small mb-0">{{ nama_en }}</p>
+                        </div>
+
+                        <!-- Grid informasi detail -->
+                        <div class="row g-3 mb-4">
+
+                            <!-- Keyakinan model -->
+                            <div class="col-md-6">
+                                <div class="detail-item p-3">
+                                    <span class="detail-label">
+                                        <i class="fa-solid fa-percent me-2 text-accent"></i>
+                                        Keyakinan Model
+                                    </span>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <span class="detail-value-big text-accent me-2">
+                                            {{ confidence }}%
+                                        </span>
+                                        <span class="badge badge-sm badge-{{ confidence_badge }}">
+                                            {{ confidence_label }}
+                                        </span>
+                                    </div>
+                                    <div class="progress mt-2" style="height: 6px;">
+                                        <div
+                                            class="progress-bar confidence-bar"
+                                            style="width: {{ confidence }}%">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Status konservasi -->
+                            <div class="col-md-6">
+                                <div class="detail-item p-3">
+                                    <span class="detail-label">
+                                        <i class="fa-solid fa-shield-halved me-2 text-accent"></i>
+                                        Status Konservasi
+                                    </span>
+                                    <div class="mt-2">
+                                        <span class="badge badge-conservation badge-{{ konservasi_badge }}">
+                                            {{ konservasi }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Habitat -->
+                            <div class="col-md-6">
+                                <div class="detail-item p-3">
+                                    <span class="detail-label">
+                                        <i class="fa-solid fa-tree me-2 text-accent"></i>
+                                        Habitat
+                                    </span>
+                                    <p class="detail-value small mt-1 mb-0">{{ habitat }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Wilayah persebaran -->
+                            <div class="col-md-6">
+                                <div class="detail-item p-3">
+                                    <span class="detail-label">
+                                        <i class="fa-solid fa-map-location-dot me-2 text-accent"></i>
+                                        Wilayah Persebaran
+                                    </span>
+                                    <p class="detail-value small mt-1 mb-0">{{ wilayah }}</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Deskripsi burung -->
+                        <div class="deskripsi-block p-3">
+                            <span class="detail-label mb-2 d-block">
+                                <i class="fa-solid fa-circle-info me-2 text-accent"></i>
+                                Deskripsi
+                            </span>
+                            <p class="small mb-0">{{ deskripsi }}</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION GRAFIK TOP 5 PROBABILITAS -->
+    <!-- ============================================================ -->
+    <section class="py-5 section-darker">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span class="section-badge">Analisis</span>
+                <h4 class="fw-bold mt-2">Top 5 Prediksi Tertinggi</h4>
+                <p class="text-muted small">
+                    Lima spesies dengan probabilitas tertinggi dari hasil analisis model
+                </p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="prob-card p-4">
+
+                        <!-- Grafik bar chart top 5 -->
+                        {% for item in top5_probs %}
+                        <div class="top5-item mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <!-- Nomor urutan -->
+                                    <span class="rank-badge {% if loop.first %}rank-first{% endif %}">
+                                        {{ loop.index }}
+                                    </span>
+                                    <span class="fw-medium small">{{ item.nama }}</span>
+                                </div>
+                                <span class="prob-percent fw-bold
+                                    {% if loop.first %}text-accent{% endif %}">
+                                    {{ item.prob }}%
+                                </span>
+                            </div>
+                            <!-- Bar chart horizontal -->
+                            <div class="bar-track">
+                                <div
+                                    class="bar-fill {% if loop.first %}bar-fill-top{% endif %}"
+                                    data-width="{{ item.prob }}">
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION PROBABILITAS SEMUA KELAS -->
+    <!-- ============================================================ -->
+    <section class="py-5 section-dark">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span class="section-badge">Detail</span>
+                <h4 class="fw-bold mt-2">Probabilitas Semua Kelas</h4>
+                <p class="text-muted small">
+                    Tingkat keyakinan model terhadap seluruh 20 spesies burung
+                </p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="prob-card p-4">
+                        {% for item in all_probs %}
+                        <div class="prob-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="prob-label small">{{ item.nama }}</span>
+                                <span class="prob-value small fw-bold
+                                    {% if loop.first %}text-accent{% endif %}">
+                                    {{ item.prob }}%
+                                </span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div
+                                    class="progress-bar prob-bar
+                                        {% if loop.first %}prob-bar-top{% endif %}"
+                                    data-width="{{ item.prob }}">
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TOMBOL AKSI -->
+    <!-- ============================================================ -->
+    <section class="py-5 section-darker text-center">
+        <div class="container">
+            <p class="text-muted mb-4">
+                Ingin mengklasifikasikan gambar burung lainnya?
+            </p>
+            <a href="/" class="btn btn-classify">
+                <i class="fa-solid fa-arrow-left me-2"></i>
+                Klasifikasikan Gambar Lain
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================================ -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fa-solid fa-feather-pointed me-2 text-accent"></i>
+                        BirdNet Classifier
+                    </h5>
+                    <p class="text-muted small">
+                        Aplikasi klasifikasi jenis burung berbasis
+                        Convolutional Neural Network dengan Transfer
+                        Learning MobileNetV2.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-semibold mb-3">Navigasi</h6>
+                    <ul class="footer-nav">
+                        <li><a href="/">Beranda</a></li>
+                        <li><a href="/#tentang">Tentang Aplikasi</a></li>
+                        <li><a href="/#cara-pakai">Cara Menggunakan</a></li>
+                        <li><a href="/#dataset">Daftar Spesies</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-semibold mb-3">Informasi Tugas</h6>
+                    <p class="text-muted small mb-1">Mata Kuliah: Kecerdasan Buatan</p>
+                    <p class="text-muted small mb-1">Program Studi: Teknik Informatika</p>
+                    <p class="text-muted small mb-1">Universitas Bale Bandung</p>
+                    <p class="text-muted small mb-0">Tugas 10 - Penerapan CNN Flask</p>
+                </div>
+            </div>
+            <hr class="footer-divider mt-4 mb-3">
+            <div class="text-center">
+                <p class="text-muted small mb-0">
+                    BirdNet Classifier - Selsa - 301240041 - Teknik Informatika - Universitas Bale Bandung
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Custom -->
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+
+</body>
+</html>
